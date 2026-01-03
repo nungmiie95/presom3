@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แนวข้อสอบสังคม ม.3 (ฝึกทำก่อนสอบ)</title>
+    <style>
+        /* * CSS Stylesheet
+         * ออกแบบมาให้อ่านง่าย สบายตา และรองรับมือถือ (Responsive)
+         */
+        :root {
+            --primary-color: #4A90E2; /* สีฟ้าสดใส */
+            --secondary-color: #50E3C2; /* สีเขียวมินต์ */
+            --accent-color: #FF6B6B; /* สีส้มแดงเน้นจุดสำคัญ */
+            --bg-color: #F0F4F8;
+            --text-color: #333;
+            --card-bg: #FFFFFF;
+            --success-color: #2ECC71;
+            --wrong-color: #E74C3C;
+            --font-main: 'Sarabun', 'Prompt', sans-serif;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&family=Sarabun:wght@400;600&display=swap');
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px; /* ขนาดพอดีมือถือและแท็บเล็ต */
+            background-color: var(--card-bg);
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Typography */
+        h1 {
+            color: var(--primary-color);
+            font-family: 'Prompt', sans-serif;
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        h2 {
+            color: #555;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            border-left: 5px solid var(--secondary-color);
+            padding-left: 10px;
+        }
+
+        p {
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+
+        /* เพิ่ม CSS สำหรับ Header Banner ให้เด่นๆ */
+        .header-banner {
+            background: linear-gradient(135deg, var(--primary-color), #2c3e50); /* ไล่สีฟ้าไปน้ำเงินเข้ม */
+            color: white;
+            padding: 40px 20px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(74, 144, 226, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* เพิ่มลูกเล่นวงกลมจางๆ หมุนอยู่ข้างหลัง */
+        .header-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .header-banner h1 {
+            position: relative;
+            color: white;
+            font-size: 1.8rem;
+            margin: 0 0 15px 0;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            line-height: 1.4;
+        }
+
+        .header-banner p {
+            position: relative;
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 1.2rem;
+            margin: 0;
+            font-weight: 300;
+            background-color: rgba(255, 255, 255, 0.2);
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+        }
+
+        .note {
+            background-color: #FFF3CD;
+            color: #856404;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        /* Buttons */
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-family: 'Prompt', sans-serif;
+            cursor: pointer;
+            transition: transform 0.1s, background-color 0.2s;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 4px 0 #357ABD;
+        }
+
+        .btn-primary:active {
+            transform: translateY(4px);
+            box-shadow: none;
+        }
+
+        .btn-option {
+            background-color: #f8f9fa;
+            border: 2px solid #e9ecef;
+            color: #333;
+            text-align: left;
+        }
+
+        .btn-option:hover {
+            background-color: #e2e6ea;
+        }
+
+        .btn-option.selected {
+            border-color: var(--primary-color);
+            background-color: #E8F0FE;
+        }
+
+        .btn-option.correct {
+            background-color: var(--success-color);
+            color: white;
+            border-color: var(--success-color);
+        }
+
+        .btn-option.wrong {
+            background-color: var(--wrong-color);
+            color: white;
+            border-color: var(--wrong-color);
+        }
+
+        .btn-next {
+            background-color: var(--secondary-color);
+            color: #005f5f;
+            font-weight: 600;
+            margin-top: 20px;
+            display: none; /* ซ่อนไว้ก่อน */
+        }
+
+        /* Sections */
+        .page {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Quiz Layout */
+        .question-box {
+            background-color: #fafafa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #eee;
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .feedback-box {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+            font-weight: 500;
+        }
+
+        .feedback-correct {
+            background-color: #D4EDDA;
+            color: #155724;
+        }
+
+        .feedback-wrong {
+            background-color: #F8D7DA;
+            color: #721C24;
+        }
+
+        /* Matching Game */
+        .matching-item {
+            background: white;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .matching-item label {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        select {
+            width: 100%;
+            padding: 10px;
+            font-size: 1rem;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            background-color: white;
+        }
+
+        /* Essay Section */
+        textarea {
+            width: 100%;
+            height: 150px;
+            padding: 10px;
+            font-size: 1rem;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            resize: vertical;
+            margin-bottom: 10px;
+            font-family: var(--font-main);
+        }
+
+        .guideline-box {
+            background-color: #E3F2FD;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            display: none;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            width: 100%;
+            background-color: #e9ecef;
+            height: 10px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background-color: var(--primary-color);
+            border-radius: 5px;
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: auto;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #999;
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <!-- 1. หน้าแรก (Intro) -->
+    <div id="page-intro" class="page active">
+        
+        <!-- ใช้ Header Banner แบบใหม่ -->
+        <div class="header-banner">
+            <h1>แนวข้อสอบกลางภาค<br>รายวิชา สังคมศึกษา ศาสนา และวัฒนธรรม (ส23103)</h1>
+            <p>สำหรับนักเรียน ชั้นมัธยมศึกษาปีที่ 3</p>
+        </div>
+        
+        <div style="text-align: center; margin: 20px 0;">
+            <img src="https://img.icons8.com/color/96/000000/money-bag.png" alt="เศรษฐศาสตร์" style="width: 80px; margin: 5px;">
+            <img src="https://img.icons8.com/color/96/000000/economic-improvement.png" alt="การเติบโต" style="width: 80px; margin: 5px;">
+        </div>
+
+        <div class="note">
+            ⚠️ ใช้ฝึกทำเพื่อเตรียมสอบกลางภาค ไม่ใช่ข้อสอบจริง <br>
+            ไม่ต้องกังวลเรื่องคะแนน ผิดก็เริ่มใหม่ได้ครับ
+        </div>
+
+        <div style="background: white; padding: 15px; border-radius: 10px; margin-bottom: 20px;">
+            <h3>📌 เนื้อหาที่ต้องเจอ</h3>
+            <ul style="padding-left: 20px;">
+                <li>ตอนที่ 1: ปรนัย (เลือกตอบ) 30 ข้อ</li>
+                <li>ตอนที่ 2: จับคู่คำศัพท์ 10 ข้อ</li>
+                <li>ตอนที่ 3: ฝึกเขียนตอบ 2 ข้อ</li>
+            </ul>
+        </div>
+
+        <button class="btn btn-primary" onclick="startQuiz()">เริ่มทำแนวข้อสอบ 🚀</button>
+    </div>
+
+    <!-- 2. ตอนที่ 1: ปรนัย -->
+    <div id="page-part1" class="page">
+        <h2>ตอนที่ 1: เลือกคำตอบที่ถูกต้อง</h2>
+        <div class="progress-container">
+            <div id="p1-progress" class="progress-bar"></div>
+        </div>
+        
+        <div id="question-container" class="question-box">
+            <!-- คำถามจะถูกใส่ที่นี่ด้วย JS -->
+        </div>
+
+        <div id="options-container">
+            <!-- ตัวเลือกจะถูกใส่ที่นี่ -->
+        </div>
+
+        <div id="feedback" class="feedback-box">
+            <!-- เฉลยและคำอธิบาย -->
+        </div>
+
+        <button id="btn-next-q" class="btn btn-next" onclick="nextQuestion()">ข้อต่อไป ➜</button>
+    </div>
+
+    <!-- 3. ตอนที่ 2: จับคู่ -->
+    <div id="page-part2" class="page">
+        <h2>ตอนที่ 2: จับคู่คำศัพท์</h2>
+        <div class="note">เลือกคำตอบด้านขวา ให้ตรงกับความหมายด้านซ้าย</div>
+        
+        <div id="matching-container">
+            <!-- รายการจับคู่ -->
+        </div>
+
+        <button id="btn-check-part2" class="btn btn-primary" onclick="checkPart2()">ตรวจคำตอบ ✅</button>
+        <button id="btn-next-part3" class="btn btn-next" onclick="goToPart3()">ไปทำตอนที่ 3 ➜</button>
+    </div>
+
+    <!-- 4. ตอนที่ 3: อัตนัย -->
+    <div id="page-part3" class="page">
+        <h2>ตอนที่ 3: ฝึกเขียนตอบ (อัตนัย)</h2>
+        <div class="note">คำตอบไม่จำเป็นต้องเหมือนเป๊ะ ขอให้มีเหตุผลประกอบครับ</div>
+
+        <div class="question-box">
+            <div class="question-text">1. ถ้านักเรียนเป็นนายกรัฐมนตรี นักเรียนจะทำอย่างไรให้คนในประเทศมีเงินใช้?</div>
+            <textarea id="essay-1" placeholder="พิมพ์ความคิดเห็นของน้องๆ ที่นี่..."></textarea>
+            <button class="btn btn-primary" style="font-size: 0.9rem;" onclick="showGuideline(1)">ดูแนวคำตอบตัวอย่าง 💡</button>
+            <div id="guideline-1" class="guideline-box">
+                <strong>แนวคำตอบ:</strong> เน้นการสร้างรายได้ที่ยั่งยืน เช่น
+                <ul>
+                    <li>สร้างงาน สร้างอาชีพให้คนว่างงาน</li>
+                    <li>กระตุ้นเศรษฐกิจ สนับสนุนสินค้าไทย</li>
+                    <li>พัฒนาฝีมือแรงงานให้เก่งขึ้น</li>
+                    <li>ลดค่าครองชีพ ประชาชนจะได้มีเงินเหลือเก็บ</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="question-box" style="margin-top: 30px;">
+            <div class="question-text">2. นักเรียนคิดว่า "ความพอเพียง" (ใช้เงินอย่างประหยัด) ดีกับตัวนักเรียนเองอย่างไร?</div>
+            <textarea id="essay-2" placeholder="พิมพ์ความคิดเห็นของน้องๆ ที่นี่..."></textarea>
+            <button class="btn btn-primary" style="font-size: 0.9rem;" onclick="showGuideline(2)">ดูแนวคำตอบตัวอย่าง 💡</button>
+            <div id="guideline-2" class="guideline-box">
+                <strong>แนวคำตอบ:</strong>
+                <ul>
+                    <li>มีเงินเหลือเก็บไว้ใช้ยามจำเป็น</li>
+                    <li>ไม่เป็นหนี้สิน ไม่เครียด</li>
+                    <li>รู้จักเห็นคุณค่าของเงิน</li>
+                    <li>มีความสุขกับการใช้ชีวิตแบบเรียบง่าย</li>
+                </ul>
+            </div>
+        </div>
+
+        <button class="btn btn-primary" style="margin-top: 20px; background-color: var(--secondary-color); color: #005f5f;" onclick="finishExam()">ส่งกระดาษคำตอบ (ดูสรุปผล) 🏁</button>
+    </div>
+
+    <!-- 5. หน้าสรุปผล -->
+    <div id="page-summary" class="page">
+        <h1 style="color: var(--success-color);">ทำครบทุกข้อแล้ว! 🎉</h1>
+        
+        <div style="text-align: center; margin: 30px 0;">
+            <h2 style="border: none;">คะแนนรวมของคุณ</h2>
+            <div style="font-size: 3rem; font-weight: bold; color: var(--primary-color);">
+                <span id="total-score">0</span> / 40
+            </div>
+            <p id="cheer-text" style="margin-top: 10px; font-size: 1.2rem;">เก่งมากครับ!</p>
+        </div>
+
+        <div style="background: white; padding: 20px; border-radius: 10px;">
+            <h3>สรุปคะแนนย่อย</h3>
+            <p>ตอนที่ 1 (ปรนัย): <span id="score-part1">0</span>/30</p>
+            <p>ตอนที่ 2 (จับคู่): <span id="score-part2">0</span>/10</p>
+        </div>
+
+        <button class="btn btn-primary" style="margin-top: 20px;" onclick="location.reload()">ลองทำใหม่อีกครั้ง 🔄</button>
+    </div>
+
+    <div class="footer">
+        พัฒนาโดย ครูนทีธร เหล่าโสด<br>
+        ครู โรงเรียนบ้านนาดินดำ
+    </div>
+</div>
+
+<script>
+    /* * JavaScript Logic
+     * จัดการระบบข้อสอบ การตรวจคำตอบ และการเปลี่ยนหน้า
+     */
+
+    // --- ข้อมูลข้อสอบ (จากไฟล์ที่แนบมา) ---
+    const questionsPart1 = [
+        { q: "ถ้านักเรียนไปตลาดแล้วเห็น 'ทุเรียนราคาแพงมาก' คนส่วนใหญ่จะทำอย่างไร?", options: ["แย่งกันซื้อเยอะๆ", "ซื้อน้อยลง หรือไม่ซื้อเลย", "เหมาหมดร้าน", "โทรเรียกเพื่อนมาช่วยซื้อ"], ans: 1, explain: "ตามกฎอุปสงค์ (Demand): เมื่อของแพง คนจะซื้อน้อยลงครับ" },
+        { q: "ถ้า 'เงาะ' ราคาถูกลงมากๆ เหลือโลละ 10 บาท จะเกิดอะไรขึ้น?", options: ["คนแห่กันมาซื้อกินเยอะขึ้น", "ไม่มีใครอยากกิน", "คนขายรวยเละ", "เงาะเน่าคาต้นไม่มีคนเก็บ"], ans: 0, explain: "เมื่อของถูกลง คนจะอยากซื้อมากขึ้นครับ" },
+        { q: "ข้อใดคือความหมายของ 'อุปสงค์' (Demand) แบบง่ายๆ?", options: ["ความอยากขายของ", "ความอยากซื้อสินค้า", "การผลิตสินค้า", "การขนส่งสินค้า"], ans: 1, explain: "Demand (ดีมานด์) = ความต้องการซื้อ (จำว่า 'ดี' คืออยากได้ดีๆ ก็ต้องซื้อ)" },
+        { q: "ข้อใดคือความหมายของ 'อุปทาน' (Supply) แบบง่ายๆ?", options: ["ความต้องการขายสินค้าของแม่ค้า", "ความอยากได้ของฟรี", "ความต้องการซื้อของผู้บริโภค", "การกู้เงินธนาคาร"], ans: 0, explain: "Supply (ซัพพลาย) = ความต้องการขาย (ของผู้ผลิต/แม่ค้า)" },
+        { q: "ช่วงเทศกาลกินเจ ผักแพงขึ้นเพราะอะไร?", options: ["ผักโตไม่ทัน", "คนแห่กันกินผักเยอะ พ่อค้าเลยขึ้นราคา", "รัฐบาลสั่งให้แพง", "น้ำมันแพง"], ans: 1, explain: "เมื่อความต้องการซื้อ (Demand) มาก แต่ของมีเท่าเดิม ราคาจะแพงขึ้น" },
+        { q: "'ราคาดุลยภาพ' หมายถึงอะไร?", options: ["ราคาที่แพงที่สุด", "ราคาที่ถูกที่สุด", "ราคาที่คนซื้อและคนขายพอใจตรงกัน", "ราคาที่รัฐบาลกำหนดให้"], ans: 2, explain: "ราคาดุลยภาพ คือจุดที่ 'คนซื้อพอใจจ่าย' และ 'คนขายพอใจขาย' เจอกันพอดี" },
+        { q: "หลัก 'เศรษฐกิจพอเพียง' สอนให้เรารู้จักสิ่งใดมากที่สุด?", options: ["การหาเงินให้ได้เยอะๆ", "การรู้จักพอประมาณ พึ่งพาตนเองได้", "การกู้เงินมาลงทุน", "การแข่งขันเอาชนะคนอื่น"], ans: 1, explain: "หัวใจสำคัญคือ ความพอประมาณ มีเหตุผล และมีภูมิคุ้มกันครับ" },
+        { q: "การปลูกผักสวนครัวไว้กินเองที่บ้าน ช่วยชาติได้อย่างไร?", options: ["ทำให้ราคาผักในตลาดแพงขึ้น", "ช่วยลดรายจ่ายในครอบครัว พึ่งพาตนเอง", "ทำให้ร้านขายผักเจ๊ง", "ทำให้ได้เป็นดารา"], ans: 1, explain: "การลดรายจ่ายเล็กๆ น้อยๆ คือจุดเริ่มต้นของการพึ่งพาตนเองตามหลักพอเพียง" },
+        { q: "โครงการ 'หนึ่งตำบล หนึ่งผลิตภัณฑ์' (OTOP) ช่วยพัฒนาเศรษฐกิจระดับใด?", options: ["ระดับโลก", "ระดับชุมชนและท้องถิ่น", "ระดับจักรวาล", "ระดับโรงงานอุตสาหกรรม"], ans: 1, explain: "OTOP เน้นการนำภูมิปัญญาชาวบ้านมาสร้างรายได้ให้ชุมชน" },
+        { q: "การทำบัญชีรายรับ-รายจ่าย มีประโยชน์อย่างไร?", options: ["ทำให้รู้ว่าเงินหายไปไหน ใช้จ่ายเกินตัวไหม", "ทำให้รวยขึ้นทันที", "ทำให้เพื่อนยืมเงินไม่ได้", "ทำให้สอบผ่าน"], ans: 0, explain: "การทำบัญชีช่วยให้เราเห็นภาพรวมการใช้เงิน และวางแผนการเงินได้ดีขึ้น" },
+        { q: "3 ห่วง ของหลักปรัชญาเศรษฐกิจพอเพียง ประกอบด้วยอะไรบ้าง?", options: ["พอประมาณ, มีเหตุผล, มีภูมิคุ้มกัน", "ร่ำรวย, สวยงาม, แข็งแรง", "ขยัน, อดทน, ประหยัด", "ซื่อสัตย์, สุจริต, ยุติธรรม"], ans: 0, explain: "จำแม่นๆ นะครับ: 3 ห่วง คือ พอประมาณ - มีเหตุผล - มีภูมิคุ้มกัน" },
+        { q: "ภาษีที่รัฐบาลเก็บจากเรา เอาไปทำอะไร?", options: ["เอาไปแบ่งให้คนรวย", "เอาไปสร้างถนน โรงเรียน โรงพยาบาล", "เอาไปฝากธนาคารกินดอกเบี้ย", "เอาไปซื้อลอตเตอรี่"], ans: 1, explain: "ภาษีคืองบประมาณแผ่นดินที่นำมาพัฒนาสาธารณูปโภคให้ทุกคนใช้ร่วมกัน" },
+        { q: "\"ภาษีมูลค่าเพิ่ม\" (VAT 7%) ใครเป็นคนจ่าย?", options: ["นายกรัฐมนตรี", "เจ้าของร้านเซเว่น", "ประชาชนทุกคนที่ซื้อของ", "ชาวต่างชาติเท่านั้น"], ans: 2, explain: "เราทุกคนจ่ายภาษีนี้แฝงไปกับราคาสินค้าเวลาซื้อของครับ" },
+        { q: "ถ้าน้ำท่วมหนัก รัฐบาลควรช่วยเหลืออย่างไร?", options: ["แจกเรือดำน้ำ", "จ่ายเงินเยียวยาและซ่อมแซมบ้านเรือน", "บอกให้ชาวบ้านทำใจ", "เพิ่มภาษี"], ans: 1, explain: "หน้าที่รัฐคือการบรรเทาทุกข์และช่วยเหลือประชาชนยามเดือดร้อน" },
+        { q: "หน่วยงานใดดูแลเรื่องการพิมพ์ธนบัตร (เงินกระดาษ)?", options: ["ธนาคารออมสิน", "ธนาคารแห่งประเทศไทย (แบงก์ชาติ)", "โรงเรียน", "สถานีตำรวจ"], ans: 1, explain: "แบงก์ชาติ (ธปท.) มีหน้าที่ดูแลเสถียรภาพทางการเงินและพิมพ์ธนบัตร" },
+        { q: "ข้อใดคือ \"สินค้าส่งออก\" ที่สำคัญของไทย?", options: ["ข้าว และ ยางพารา", "หิมะ", "ไอโฟน", "น้ำมันดิบ"], ans: 0, explain: "ไทยเป็นประเทศเกษตรกรรม ข้าวและยางพาราจึงเป็นสินค้าส่งออกหลัก" },
+        { q: "การรวมกลุ่ม \"อาเซียน\" (ASEAN) มีประโยชน์ต่อไทยอย่างไร?", options: ["ทำให้ไทยเป็นเจ้าโลก", "ค้าขายกับเพื่อนบ้านได้ง่ายขึ้น ภาษีถูกลง", "ทำให้มีวันหยุดราชการมากขึ้น", "ทำให้พูดภาษาอังกฤษเก่งขึ้นทันที"], ans: 1, explain: "อาเซียนช่วยเพิ่มอำนาจการต่อรองและลดกำแพงภาษีระหว่างกัน" },
+        { q: "\"การค้าเสรี\" หมายถึงอะไร?", options: ["แจกของฟรี ไม่คิดเงิน", "ค้าขายกันได้อย่างอิสระ ไม่กีดกัน", "ห้ามค้าขายกับต่างชาติ", "ต้องขออนุญาตก่อนซื้อทุกครั้ง"], ans: 1, explain: "เสรี คือ อิสระ ไม่มีการกีดกันทางการค้า" },
+        { q: "ถ้าประเทศไทยนำเข้าน้ำมันแพงขึ้น จะเกิดผลกระทบอย่างไร?", options: ["ค่ารถเมล์และค่าสินค้าแพงขึ้น", "อากาศดีขึ้น", "คนไทยจะเลิกใช้รถ", "น้ำมันจะล้นประเทศ"], ans: 0, explain: "น้ำมันเป็นต้นทุนการขนส่ง เมื่อแพงขึ้น ราคาสินค้าทุกอย่างจึงแพงตาม" },
+        { q: "ประเทศใด **ไม่ใช่** สมาชิกอาเซียน?", options: ["ลาว", "พม่า", "อเมริกา", "กัมพูชา"], ans: 2, explain: "อเมริกา (USA) อยู่ทวีปอเมริกาเหนือ ไม่ใช่อาเซียน (เอเชียตะวันออกเฉียงใต้)" },
+        { q: "\"เงินเฟ้อ\" คือสถานการณ์แบบไหน?", options: ["ของถูกมาก เงินมีค่าเยอะ", "ของแพงมาก เงินเท่าเดิมซื้อของได้น้อยลง", "คนรวยทุกคน", "รัฐบาลแจกเงิน"], ans: 1, explain: "เงินเฟ้อ = ข้าวของแพง (เหมือนลูกโป่งที่พองขึ้น)" },
+        { q: "ถ้าคนตกงานเยอะๆ รัฐบาลควรแก้ปัญหาอย่างไร?", options: ["ไล่ไปอยู่ต่างประเทศ", "สร้างงาน สร้างอาชีพ กระตุ้นเศรษฐกิจ", "สั่งให้ร้านค้าห้ามไล่คนออก", "ปิดโรงงาน"], ans: 1, explain: "การแก้ปัญหาที่ยั่งยืนคือการทำให้คนมีงานทำและมีรายได้" },
+        { q: "สินค้าชนิดใดที่ไทยต้อง \"นำเข้า\" (ซื้อ) จากต่างประเทศมากที่สุด?", options: ["ข้าวหอมมะลิ", "เครื่องจักรและน้ำมันเชื้อเพลิง", "ผลไม้", "เสื้อผ้ามือสอง"], ans: 1, explain: "เราผลิตน้ำมันและเครื่องจักรไฮเทคเองได้ไม่พอ จึงต้องซื้อเข้ามาเยอะครับ" },
+        { q: "การที่เราซื้อของจาก Lazada หรือ Shopee ที่ส่งมาจากจีน เรียกว่าอะไร?", options: ["การส่งออก", "การนำเข้า", "การผลิตเอง", "การบริจาค"], ans: 1, explain: "ซื้อของเข้ามา = นำเข้า (Import)" },
+        { q: "องค์กรใดดูแลการค้าขายระหว่างประเทศทั่วโลก?", options: ["WTO (องค์การการค้าโลก)", "WHO (องค์การอนามัยโลก)", "FIFA (ฟุตบอลโลก)", "NASA (อวกาศ)"], ans: 0, explain: "WTO = World Trade Organization ดูแลกติกาการค้าโลก" },
+        { q: "ถ้าเราอยากให้ชุมชนเข้มแข็ง เราควรทำอย่างไร?", options: ["ต่างคนต่างอยู่", "รวมกลุ่มกันทำอาชีพ เช่น กลุ่มแม่บ้าน", "รอเงินแจกอย่างเดียว", "ย้ายไปอยู่ในเมือง"], ans: 1, explain: "พลังสามัคคีและการรวมกลุ่มจะช่วยสร้างอำนาจต่อรองและรายได้" },
+        { q: "พฤติกรรมใด **ไม่** พอเพียง?", options: ["ซ่อมเสื้อผ้าใส่เอง", "ปลูกผักกินเอง", "กู้เงินมาซื้อโทรศัพท์รุ่นใหม่ล่าสุดอวดเพื่อน", "เก็บออมเงินวันละ 10 บาท"], ans: 2, explain: "การใช้จ่ายเกินตัวเพื่อความโก้หรู ไม่ใช่ความพอเพียง" },
+        { q: "รัฐบาลเก็บภาษี \"บาป\" จากสินค้าชนิดใด?", options: ["นมโรงเรียน", "เหล้า และ บุหรี่", "หนังสือเรียน", "ยารักษาโรค"], ans: 1, explain: "ภาษีบาปเก็บแพงๆ เพื่อลดการบริโภคสินค้าที่ทำลายสุขภาพ" },
+        { q: "AFTA (อาฟต้า) เกี่ยวข้องกับเรื่องอะไร?", options: ["การประกวดร้องเพลง", "เขตการค้าเสรีอาเซียน", "การแข่งขันฟุตบอล", "ชื่อยี่ห้อรถยนต์"], ans: 1, explain: "AFTA = ASEAN Free Trade Area" },
+        { q: "เป้าหมายสูงสุดของการพัฒนาเศรษฐกิจคือข้อใด?", options: ["ให้ประเทศมีตึกสูงเยอะๆ", "ให้ประชาชนอยู่ดีกินดี มีความสุข", "ให้มีรถหรูขับทุกคน", "ให้มีอาวุธทันสมัย"], ans: 1, explain: "เศรษฐกิจดี คือ ประชาชนกินอิ่ม นอนหลับ มีความสุขครับ" }
+    ];
+
+    const matchingData = [
+        { q: "31. ความต้องการ 'ซื้อ' สินค้า", a: "ค. อุปสงค์ (Demand)" },
+        { q: "32. ความต้องการ 'ขาย' สินค้า", a: "ง. อุปทาน (Supply)" },
+        { q: "33. เงินที่เก็บจากประชาชนไปพัฒนาประเทศ", a: "จ. ภาษี" },
+        { q: "34. การขายสินค้าไปขายต่างประเทศ", a: "ก. ส่งออก" },
+        { q: "35. การซื้อสินค้าจากต่างประเทศเข้ามา", a: "ข. นำเข้า" },
+        { q: "36. รู้จักพอประมาณ มีเหตุผล มีภูมิคุ้มกัน", a: "ฉ. เศรษฐกิจพอเพียง" },
+        { q: "37. กลุ่มประเทศเพื่อนบ้าน 10 ประเทศของเรา", a: "ช. อาเซียน (ASEAN)" },
+        { q: "38. ของแพงขึ้น เงินในกระเป๋าซื้อของได้น้อยลง", a: "ซ. เงินเฟ้อ" },
+        { q: "39. หน่วยงานที่ดูแลเรื่องเงินของประเทศ", a: "ฌ. ธนาคารแห่งประเทศไทย" },
+        { q: "40. แหล่งเงินกู้ของชุมชน เอาไว้ช่วยเหลือกัน", a: "ญ. กองทุนหมู่บ้าน" }
+    ];
+
+    // Options for Dropdown (shuffled for matching)
+    const matchingOptions = [
+        "เลือกคำตอบ...",
+        "ก. ส่งออก",
+        "ข. นำเข้า",
+        "ค. อุปสงค์ (Demand)",
+        "ง. อุปทาน (Supply)",
+        "จ. ภาษี",
+        "ฉ. เศรษฐกิจพอเพียง",
+        "ช. อาเซียน (ASEAN)",
+        "ซ. เงินเฟ้อ",
+        "ฌ. ธนาคารแห่งประเทศไทย",
+        "ญ. กองทุนหมู่บ้าน"
+    ];
+
+    // --- State Variables ---
+    let currentQIndex = 0;
+    let scorePart1 = 0;
+    let scorePart2 = 0;
+
+    // --- Functions ---
+
+    function switchPage(pageId) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById(pageId).classList.add('active');
+        window.scrollTo(0, 0);
+    }
+
+    function startQuiz() {
+        switchPage('page-part1');
+        loadQuestion();
+    }
+
+    // --- Part 1: Multiple Choice ---
+
+    function loadQuestion() {
+        const qData = questionsPart1[currentQIndex];
+        const progress = ((currentQIndex) / questionsPart1.length) * 100;
+        
+        document.getElementById('p1-progress').style.width = `${progress}%`;
+        document.getElementById('question-container').innerHTML = `
+            <div class="question-text">ข้อที่ ${currentQIndex + 1}: ${qData.q}</div>
+        `;
+        
+        const optsContainer = document.getElementById('options-container');
+        optsContainer.innerHTML = '';
+        
+        qData.options.forEach((opt, index) => {
+            const btn = document.createElement('button');
+            btn.className = 'btn btn-option';
+            btn.innerText = opt;
+            btn.onclick = () => checkAnswer(index, btn);
+            optsContainer.appendChild(btn);
+        });
+
+        document.getElementById('feedback').style.display = 'none';
+        document.getElementById('btn-next-q').style.display = 'none';
+    }
+
+    function checkAnswer(selectedIndex, btnElement) {
+        // Disable all buttons
+        const allBtns = document.querySelectorAll('.btn-option');
+        allBtns.forEach(b => b.disabled = true);
+
+        const qData = questionsPart1[currentQIndex];
+        const feedbackEl = document.getElementById('feedback');
+        
+        // Highlight logic
+        if (selectedIndex === qData.ans) {
+            btnElement.classList.add('correct');
+            feedbackEl.className = 'feedback-box feedback-correct';
+            feedbackEl.innerHTML = `<strong>เยี่ยมมาก! ถูกต้องครับ 🎉</strong><br>${qData.explain}`;
+            scorePart1++;
+        } else {
+            btnElement.classList.add('wrong');
+            allBtns[qData.ans].classList.add('correct'); // Show real answer
+            feedbackEl.className = 'feedback-box feedback-wrong';
+            feedbackEl.innerHTML = `<strong>ยังไม่ถูกนะข้อนี้</strong><br>คำตอบที่ถูกคือ: ${qData.options[qData.ans]}<br><small>${qData.explain}</small>`;
+        }
+
+        feedbackEl.style.display = 'block';
+        document.getElementById('btn-next-q').style.display = 'block';
+    }
+
+    function nextQuestion() {
+        currentQIndex++;
+        if (currentQIndex < questionsPart1.length) {
+            loadQuestion();
+        } else {
+            renderPart2();
+            switchPage('page-part2');
+        }
+    }
+
+    // --- Part 2: Matching ---
+
+    function renderPart2() {
+        const container = document.getElementById('matching-container');
+        container.innerHTML = '';
+        
+        matchingData.forEach((item, index) => {
+            const div = document.createElement('div');
+            div.className = 'matching-item';
+            
+            // Create options html string
+            let optionsHtml = '';
+            matchingOptions.forEach(opt => {
+                optionsHtml += `<option value="${opt}">${opt}</option>`;
+            });
+
+            div.innerHTML = `
+                <label>${item.q}</label>
+                <select id="match-${index}">
+                    ${optionsHtml}
+                </select>
+                <div id="match-fb-${index}" style="font-size:0.9rem; margin-top:5px; display:none;"></div>
+            `;
+            container.appendChild(div);
+        });
+    }
+
+    function checkPart2() {
+        let correctCount = 0;
+        
+        matchingData.forEach((item, index) => {
+            const select = document.getElementById(`match-${index}`);
+            const feedback = document.getElementById(`match-fb-${index}`);
+            const userAns = select.value;
+            
+            select.disabled = true;
+            feedback.style.display = 'block';
+            
+            if (userAns === item.a) {
+                correctCount++;
+                select.style.border = '2px solid var(--success-color)';
+                feedback.style.color = 'var(--success-color)';
+                feedback.innerHTML = '✅ ถูกต้อง';
+            } else {
+                select.style.border = '2px solid var(--wrong-color)';
+                feedback.style.color = 'var(--wrong-color)';
+                feedback.innerHTML = `❌ เฉลย: ${item.a}`;
+            }
+        });
+
+        scorePart2 = correctCount;
+        document.getElementById('btn-check-part2').style.display = 'none';
+        document.getElementById('btn-next-part3').style.display = 'block';
+        
+        // Auto scroll to bottom
+        document.getElementById('btn-next-part3').scrollIntoView({behavior: 'smooth'});
+    }
+
+    function goToPart3() {
+        switchPage('page-part3');
+    }
+
+    // --- Part 3: Essay ---
+
+    function showGuideline(id) {
+        const box = document.getElementById(`guideline-${id}`);
+        if (box.style.display === 'block') {
+            box.style.display = 'none';
+        } else {
+            box.style.display = 'block';
+        }
+    }
+
+    function finishExam() {
+        showSummary();
+    }
+
+    // --- Summary ---
+
+    function showSummary() {
+        const totalScore = scorePart1 + scorePart2;
+        document.getElementById('score-part1').innerText = scorePart1;
+        document.getElementById('score-part2').innerText = scorePart2;
+        document.getElementById('total-score').innerText = totalScore;
+        
+        const cheerText = document.getElementById('cheer-text');
+        if (totalScore >= 30) {
+            cheerText.innerText = "สุดยอดไปเลย! พร้อมสอบแน่นอน 🌟";
+        } else if (totalScore >= 20) {
+            cheerText.innerText = "ทำได้ดีแล้ว! ทบทวนอีกนิดเกรด 4 รออยู่ 💪";
+        } else {
+            cheerText.innerText = "ไม่เป็นไรนะ ฝึกทำซ้ำอีกรอบ จะเก่งขึ้นแน่นอน ✌️";
+        }
+
+        switchPage('page-summary');
+    }
+
+</script>
+
+</body>
+</html>
